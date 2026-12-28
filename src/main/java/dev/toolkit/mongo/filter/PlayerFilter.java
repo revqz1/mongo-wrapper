@@ -7,6 +7,7 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.regex.Pattern;
 
 /**
  * @author revqz
@@ -33,7 +34,7 @@ public class PlayerFilter {
 
     // case-insensitive prefix match
     public PlayerFilter usernameStartsWith(String prefix) {
-        conditions.add(Filters.regex("username", "^" + prefix, "i"));
+        conditions.add(Filters.regex("username", "^" + Pattern.quote(prefix), "i"));
         return this;
     }
 
